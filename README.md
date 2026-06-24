@@ -58,36 +58,36 @@ S4RUSH uses a **LangChain Deep Agent** architecture with 4 specialized subagents
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    Frontend (React 19 + Vite)                │
+│                    Frontend (React 19 + Vite)               │
 │  Document Manager | Phase Analysis | Report Viewer | Chat   │
 └──────────────────────────┬──────────────────────────────────┘
                            │ REST API + SSE
 ┌──────────────────────────▼──────────────────────────────────┐
-│                   Backend (FastAPI)                          │
-│                                                               │
-│  Upload → Vectorize → RAG Search → Deep Agent → Structured   │
-│                                        Report                 │
-│                                                               │
-│  ┌─────────────────────────────────────────────────────────┐ │
-│  │         Deep Agent Orchestrator (LangGraph)             │ │
-│  │  Delegates to 4 SubAgents via task() tool                │ │
-│  └──────┬───────┬───────┬───────┬──────────────────────────┘ │
-│     ┌───▼──┐ ┌──▼───┐ ┌─▼────┐ ┌▼───────┐                    │
-│     │FitGap│ │Code  │ │RICEF │ │Data    │                    │
-│     │Agent │ │Remed │ │Agent │ │Mapping │                    │
-│     └──────┘ └──────┘ └──────┘ └────────┘                    │
-│                                                               │
-│  Each subagent has access to:                                 │
-│  - search_documents (RAG over uploaded docs via FAISS)       │
-│  - get_ecc_system_data (mock ECC system inventory)           │
-│  - get_abap_source_code (ABAP source code reader)            │
-│                                                               │
-│  Pydantic validation + retry loop ensures structured output   │
+│                   Backend (FastAPI)                         │
+│                                                             │
+│  Upload → Vectorize → RAG Search → Deep Agent → Structured  │
+│                                        Report               │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────────┐│
+│  │         Deep Agent Orchestrator (LangGraph)             ││
+│  │  Delegates to 4 SubAgents via task() tool               ││
+│  └──────┬───────┬───────┬───────┬──────────────────────────┘│
+│     ┌───▼──┐ ┌──▼───┐ ┌─▼────┐ ┌▼───────┐                   │
+│     │FitGap│ │Code  │ │RICEF │ │Data    │                   │
+│     │Agent │ │Remed │ │Agent │ │Mapping │                   │
+│     └──────┘ └──────┘ └──────┘ └────────┘                   │
+│                                                             │
+│  Each subagent has access to:                               │
+│  - search_documents (RAG over uploaded docs via FAISS)      │
+│  - get_ecc_system_data (mock ECC system inventory)          │
+│  - get_abap_source_code (ABAP source code reader)           │
+│                                                             │
+│  Pydantic validation + retry loop ensures structured output │
 └──────────────────────────┬──────────────────────────────────┘
                            │ Ollama API
 ┌──────────────────────────▼──────────────────────────────────┐
-│                   Ollama (Local LLM)                         │
-│  Model: glm-5.2:cloud (LLM) + nomic-embed-text (embeddings)  │
+│                   Ollama (Local LLM)                        │
+│  Model: glm-5.2:cloud (LLM) + nomic-embed-text (embeddings) │
 │  LangSmith tracing enabled for workflow visualization       │
 └─────────────────────────────────────────────────────────────┘
 ```
