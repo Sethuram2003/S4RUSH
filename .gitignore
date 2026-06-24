@@ -1,0 +1,27 @@
+# Dependencies
+Backend/.venv/
+Frontend/node_modules/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+
+# Data directories (runtime-generated, not tracked)
+Backend/uploads/
+Backend/vector_store_data/
+
+# Environment files
+.env
+*.env
+
+# Frontend build
+Frontend/dist/
+
+# OS / Editor
+.DS_Store
+*.sw?
+.vscode/
+.idea
